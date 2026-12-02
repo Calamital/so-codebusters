@@ -74,6 +74,7 @@ async function customGeneration() {
   generationMode = true;
 }
 async function generate() {
+  document.getElementById("name").innerHTML = "GENERATING...";
   if (!generationMode) {
     await spawnCipher(false);
   } else {
@@ -179,10 +180,10 @@ function updateInputChoices() {
   }
 }
 async function solveAnagrams() {
-  let anagramSolver = new AnagramSolver();
-  await anagramSolver.getWords();
+  let cipherTools = new CipherTools();
+  await cipherTools.getWords();
   let anagram = document.getElementById("anagram").value;
-  document.getElementById("output").value = anagramSolver.solveAnagram(anagram);
+  document.getElementById("output").value = (await cipherTools.solveAnagram(anagram)).toString();
 }
 setInterval(updateKChoices, 10);
 setInterval(updateInputChoices, 10);

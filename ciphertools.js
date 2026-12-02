@@ -1,4 +1,4 @@
-class AnagramSolver {
+class CipherTools {
     constructor() {
         this.wordList = [];
     }
@@ -7,6 +7,9 @@ class AnagramSolver {
         let words = await fetch(wordListURL);
         if (words.ok) {
             this.wordList = (await words.text()).split("\n");
+        }
+        for (let i = 0; i < this.wordList.length; i++) {
+            this.wordList[i] = this.wordList[i].toLowerCase();
         }
     }
     factorial(n) {
@@ -32,11 +35,14 @@ class AnagramSolver {
         }
         return anagrams;
     }
-    solveAnagram(letters) {
-        let anagrams = this.getAnagrams(letters);
+    async solveAnagram(letters) {
+        let anagrams = this.getAnagrams(letters.toLowerCase());
         let words = [];
-        anagrams.forEach(anagram => {
-            if (this.wordList.includes(anagram.toLowerCase())) {
+        if (this.wordList.includes(letters.toLowerCase())) {
+            words.push(letters.toLowerCase());
+        }
+        anagrams.forEach((anagram) => {
+            if (this.wordList.includes(anagram.toLowerCase()) && !words.includes(anagram.toLowerCase())) {
                 words.push(anagram.toLowerCase());
             }
         });

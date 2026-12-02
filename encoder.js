@@ -27,11 +27,8 @@ class Encoder {
     }
   }
   fillCipherText() {
-    if (this.cipherType == "baconaink1") {
-      this.cipherType = "number baconian";
-    }
     document.getElementById("name").innerHTML =
-      "this " + this.cipherType + " cipher is a quote by " + this.author;
+      "this " + ((this.cipherType == "baconiank1") ? "number baconian" : (this.cipherType == "baconiank2") ? "word baconian" : this.cipherType) + " cipher is a quote by " + this.author;
     document.getElementById("cipherText").innerHTML = this.cipherText;
     function setKeyword(encoder) {
       document.getElementById("hint").innerHTML =
@@ -55,7 +52,7 @@ class Encoder {
       }
     }
     function baconian(encoder) {
-      switch(encoder.hint) {
+      switch (encoder.hint) {
         case "simple":
           if (encoder.cipherType == "baconian") {
             document.getElementById("hint").innerHTML = encoder.baconianKey.get("A") + " decodes to A and " + encoder.baconianKey.get("B") + " decodes to B.";
@@ -169,15 +166,15 @@ class Encoder {
     let quoteArray = [...this.plainText];
     let spaces = 0;
     quoteArray.forEach((character) => {
-      if (patristocrat && (this.cipherText.length - spaces) % 5 == 0) {
-        spaces++;
-        this.cipherText += " ";
-      }
       if (/\w/g.test(character)) {
         this.cipherText +=
           this.alphabets.shuffledAlphabets[1][
           this.alphabets.normalAlphabet.indexOf(character)
           ];
+        if (patristocrat && (this.cipherText.length - spaces) % 5 == 0) {
+          spaces++;
+          this.cipherText += " ";
+        }
       } else {
         if (!patristocrat) {
           this.cipherText += character;
@@ -210,13 +207,13 @@ class Encoder {
     }
     let spaces = 0;
     quoteArray.forEach((character) => {
-      if (patristocrat && (this.cipherText.length - spaces) % 5 == 0) {
-        spaces++;
-        this.cipherText += " ";
-      }
       if (/\w/g.test(character)) {
         this.cipherText +=
           alphabet2[this.alphabets.normalAlphabet.indexOf(character)];
+        if (patristocrat && (this.cipherText.length - spaces) % 5 == 0) {
+          spaces++;
+          this.cipherText += " ";
+        }
       } else {
         if (!patristocrat) {
           this.cipherText += character;
@@ -249,12 +246,12 @@ class Encoder {
     }
     let spaces = 0;
     quoteArray.forEach((character) => {
-      if (patristocrat && (this.cipherText.length - spaces) % 5 == 0) {
-        spaces++;
-        this.cipherText += " ";
-      }
       if (/\w/g.test(character)) {
         this.cipherText += alphabet1[alphabet2.indexOf(character)];
+        if (patristocrat && (this.cipherText.length - spaces) % 5 == 0) {
+          spaces++;
+          this.cipherText += " ";
+        }
       } else {
         if (!patristocrat) {
           this.cipherText += character;
@@ -320,6 +317,7 @@ class Encoder {
     this.tableConstructor.createPortaTable();
   }
   encodeBaconian(type) {
+    document.getElementById("debug").innerHTML = "";
     switch (type) {
       case "normal":
         this.cipherType = "baconian";
@@ -331,13 +329,12 @@ class Encoder {
         this.cipherType = "baconiank2";
         break;
     }
-    const AChars = ["b", "8", "🦋", "[", "/", ".", "<"];
-    const BChars = ["d", "3", "🐛", "]", "\\", ",", ">"];
+    const AChars = ["b", "8", "🦋", "[", "/", ".", "<", "*", "+", "n", "0"];
+    const BChars = ["d", "3", "🐛", "]", "\\", ",", ">", "^", "-", "m", "o"];
     let charIndex = Math.floor(Math.random() * AChars.length);
     this.baconianKey.set("A", AChars[charIndex]);
     this.baconianKey.set("B", BChars[charIndex]);
     let index = -1;
-    document.getElementById("hint").innerHTML = type + "A";
     this.plainText.split("").forEach((letter) => {
       letter = letter.toUpperCase();
       if (/\w/.test(letter)) {

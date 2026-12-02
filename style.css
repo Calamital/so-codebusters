@@ -4,8 +4,8 @@ body {
 
 p {
   font-size: 20px;
-  background-color: #E0E0E7;
-  color: #226;
+  background-color: #FFF0F9;
+  color: #222;
 }
 
 .anagram,
@@ -26,12 +26,12 @@ p {
   height: 30px;
 }
 
-.cipher p,
+.cipher pre,
 .title {
   background-color: #FFF;
 }
 
-.cipher p {
+.cipher pre {
   color: #000;
 }
 
@@ -50,7 +50,7 @@ p {
 }
 
 hr {
-  border: 1px solid #446;
+  border: 1px solid #645;
   margin-top: 20px;
   margin-bottom: 20px;
 }
@@ -62,10 +62,10 @@ hr {
 select {
   width: 200px;
   height: 40px;
-  border: 1px solid #446;
+  border: 1px solid #645;
   font-size: 18px;
   font-family: "Arial";
-  background-color: #DDF;
+  background-color: #FFF0F7;
   margin-right: 1px;
   text-align: center;
 }
@@ -80,16 +80,19 @@ button {
   font-size: 16px;
   text-align: center;
   font-family: "Arial";
-  border: 1px solid #446;
-  background-color: #DDF;
+  background-color: #FFF0F7;
 }
 
 .generate {
-  width: 305px;
+  width: 304px;
   height: 40px;
   font-size: 18px;
   margin-top: -2px;
   margin-left: 2px;
+}
+
+pre {
+  white-space: pre-wrap;
 }
 
 .cipher {
@@ -132,17 +135,17 @@ input,
 textarea {
   width: 500px;
   font-family: "Arial";
-  background-color: #DDF;
-  color: #446;
+  background-color: #FFF0F7;
+  color: #444;
   font-size: 16px;
   margin-top: 5px;
   margin-left: 2px;
-  border: 1px solid #446;
+  border: 1px solid #444;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #446;
+  color: #645;
 }
 
 .checkerboard {

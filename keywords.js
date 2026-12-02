@@ -1,5 +1,6 @@
 class Keywords {
   constructor(plainText) {
+    this.cipherTools = new CipherTools();
     this.plainText = plainText;
     this.fiveLetterWords = [];
     this.keyword1 = "";
@@ -27,11 +28,11 @@ class Keywords {
     this.generateCrib();
   }
   async generateKeyword(minLength, maxLength, repeatingLetters) {
-    let wordListURL =
+    let wordListURL1 = 
       "https://raw.githubusercontent.com/first20hours/google-10000-english/refs/heads/master/google-10000-english-no-swears.txt";
-    let words = await fetch(wordListURL);
-    if (words.ok) {
-      let split = (await words.text()).split("\n");
+    let allWords = await fetch(wordListURL1);
+    if (allWords.ok) {
+      let split = (await allWords.text()).split("\n");
       this.fiveLetterWords = split.slice().filter((word) => word.length == 5);
       let wordsList = split.filter(
         (word) => word.length >= minLength && word.length <= maxLength,
@@ -63,13 +64,22 @@ class Keywords {
     this.keyword2 = keyword.toUpperCase();
   }
   async generateRowDesignator() {
+    await this.cipherTools.getWords();
     let designator = await this.generateKeyword(5, 5, false);
+    let anagrams = await this.cipherTools.solveAnagram(designator);
+    while (!((anagrams.length == 1) && (this.removeRepeats(designator) == designator))) {
+      designator = await this.generateKeyword(5, 5, false);
+      anagrams = await this.cipherTools.solveAnagram(designator);
+    }
     this.rowDesignator = designator.toUpperCase();
   }
   async generateColumnDesignator() {
+    await this.cipherTools.getWords();
     let designator = await this.generateKeyword(5, 5, false);
-    while (designator == this.rowDesignator) {
+    let anagrams = await this.cipherTools.solveAnagram(designator);
+    while (!((anagrams.length == 1) && (this.removeRepeats(designator) == designator))) {
       designator = await this.generateKeyword(5, 5, false);
+      anagrams = await this.cipherTools.solveAnagram(designator);
     }
     this.columnDesignator = designator.toUpperCase();
   }
